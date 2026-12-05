@@ -17,27 +17,27 @@ jobs:
       fail-fast: false
       matrix:
         ghc:
-          - "8.10.7"
-          - "9.0.2"
-          - "9.2.8"
-          - "9.4.8"
-          - "9.6.6"
-          - "9.8.4"
-          - "9.10.1"
-          - "9.12.1"
-        platform:
-          - os: "macos-latest"
-            set-env: "export"
-          - os: "ubuntu-latest"
-            set-env: "export"
-          - os: "windows-latest"
-            set-env: "set"
+          - "8.10"
+          - "9.0"
+          - "9.2"
+          - "9.4"
+          - "9.6"
+          - "9.8"
+          - "9.10"
+          - "9.12"
+          - "9.14"
+        os:
+          - "macos-latest"
+          - "ubuntu-latest"
+          - "windows-latest"
         exclude:
-          - {ghc: "8.10.7", platform: {os: "macos-latest", set-env: "export"}}
-          - {ghc: "9.0.2", platform: {os: "macos-latest", set-env: "export"}}
-    runs-on: ${{ matrix.platform.os }}
+          - {ghc: "8.10", os: "macos-latest"}
+          - {ghc: "9.0", os: "macos-latest"}
+          - {ghc: "9.2", os: "ubuntu-latest"}
+          - {ghc: "9.4", os: "ubuntu-latest"}
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: haskell-actions/setup@v2
         with:
@@ -50,9 +50,11 @@ jobs:
         run: cabal build
 
       - name: Doctests
-        if: ${{ matrix.ghc == '9.8.4'
-             || matrix.ghc == '9.10.1'
-             || matrix.ghc == '9.12.1'
+        if: ${{ matrix.ghc != '8.10'
+             && matrix.ghc != '9.0'
+             && matrix.ghc != '9.2'
+             && matrix.ghc != '9.4'
+             && matrix.ghc != '9.6'
             }}
         run: |
           echo "*** Installing doctest ***"
@@ -72,7 +74,7 @@ jobs:
         - "ubuntu-latest"
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup nix
         uses: cachix/install-nix-action@v30
@@ -85,7 +87,7 @@ jobs:
   lint:
     runs-on: "ubuntu-latest"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup nix
         uses: cachix/install-nix-action@v30

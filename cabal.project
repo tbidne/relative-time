@@ -10,15 +10,9 @@ package relative-time
 source-repository-package
   type: git
   location: https://github.com/tbidne/algebra-simple.git
-  tag: 6c5b93bdbde9a5e1f92c9bb19d750227d079f114
+  tag: 3f797d07e724f9e1f56a8149291ec19355a29408
 
 source-repository-package
   type: git
   location: https://github.com/tbidne/bounds.git
-  tag: 9acfd0f6b5c93ffc01df5a32352ee4f72e6661dd
-
-allow-newer: hedgehog:containers
-allow-newer: hedgehog:template-haskell
-allow-newer: tasty-hedgehog:base
-
-test-show-details: direct
+  tag: b8452a778cc438cc1de8e07a564e29cacaa333bd
